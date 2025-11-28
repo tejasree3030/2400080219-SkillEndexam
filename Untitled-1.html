@@ -1,0 +1,28 @@
+// useForm.js
+import { useState } from "react";
+
+const useForm = (initialValues) => {
+  const [values, setValues] = useState(initialValues);
+
+  const handleChange = (event) => {
+    setValues({
+      ...values,
+      [event.target.name]: event.target.value
+    });
+    console.log("Input Changed:", event.target.name, event.target.value);
+  };
+
+  const handleSubmit = (callback) => (event) => {
+    event.preventDefault();
+    console.log("Form Submitted:", values);
+    callback(values);
+  };
+
+  return {
+    values,
+    handleChange,
+    handleSubmit
+  };
+};
+
+export default useForm;
